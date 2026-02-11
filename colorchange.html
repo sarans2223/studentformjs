@@ -1,0 +1,86 @@
+<head><title>task1</title></head>
+<div>
+
+<center><h1 style="margin-bottom: 0px;"  >Student form</h1></center>
+    <table id="table">
+    <tr>    <tr>
+        <td >Name</td><td><input id="name" placeholder="enter your name"></td>
+    </tr>
+    <tr>
+        <td >Age</td><td><input placeholder="enter your age" id="age"></td>
+    </tr>
+    <tr>
+        <td >Gender</td><td><input type="radio" name="gender" value="Male"><label>Male</label><input type="radio" name="gender" value="female"><label>Female</label></td>
+    </tr>
+    <tr>
+        <td>Course</td><td><select id="option"><option>Javascript</option><option>Python</option><option>C++</option></select></td>
+    </tr>
+    <tr><td>Email</td><td><input id="email" placeholder="text"></td></tr>
+    </tr><tr><td colspan="2" style="text-align: center;"><button id="btn" onclick="update()">Save</button></td></tr>
+    </table>
+</div>
+<style>
+    #table{
+        border-width: 3px;
+        border-color: black;
+        border-style: solid;
+        text-align: center;
+        margin: auto;
+    }
+    *{
+        padding: 0px;
+        margin:0px;
+    }
+    #btn{
+        background-color: aqua;
+        width: 100%;
+    }
+    #two{
+        border-width: 3px;
+        border-color: black;
+        border-style: solid;
+    margin: auto;
+    width: 65%;
+    }
+
+  #two td{
+    border: 2px solid black;   
+   padding: 5px;
+  }
+
+    </style>
+<div id="a">
+    <table id="two" style="margin: auto;">
+        <tr><td>Name</td><td>Age</td><td>Gender</td><td>Course</td><td>Email</td><td>Action</td></tr>
+    </table id="two">
+</div>
+<script>
+    function update() {
+    var name=document.getElementById("name").value
+    var age =document.getElementById("age").value
+    var email=document.getElementById("email").value
+    var course=document.getElementById("option").value
+    var gender=document.getElementsByName("gender")
+    var selectedgender=""
+    for(var i=0;i<gender.length;i++){
+        if(gender[i].checked){
+            selectedgender=gender[i].value
+        }
+    }
+    var output=document.getElementById("two")
+    var row=output.insertRow();
+    row.insertCell(0).innerText = name
+    row.insertCell(1).innerText = age
+    row.insertCell(2).innerText = selectedgender
+    row.insertCell(3).innerText = course
+    row.insertCell(4).innerText = email
+    row.insertCell(5).innerHTML = "<button style='background:red;color:white' onclick='removerow(this)'>Delete</button>"
+
+}
+</script>
+<script>
+    function removerow(butn){
+        var newrow=butn.parentNode.parentNode
+        newrow.remove()
+    }
+</script>
